@@ -10,6 +10,7 @@ import buffs85
 import hud110
 from life119 import Lives
 from journal import compare, finish, report, append, STATS
+from rule_modes import allowed as rule_mode_allowed
 
 
 class Gap(ValueError):
@@ -424,7 +425,7 @@ class Session:
             if live.get('trigger') not in ('battle_start','battle_begin','turn_end','battle_end','switch','decision') or any(
                     'state_source' in rec for rec in history) or 'visible_actions' in live or msg.get('source')=='screen':
                 raise Gap('只接收通信快照')
-            if b.get('rule_mode','sports')!='sports':
+            if not rule_mode_allowed(b.get('rule_mode','sports')):
                 if winner:return self.end(len(history),winner)
                 return self.stop('非竞技对局',len(history)+1)
             notes=[]

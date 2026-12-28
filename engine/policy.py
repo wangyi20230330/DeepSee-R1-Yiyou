@@ -20,6 +20,7 @@ from version import check_version
 from signs85 import RULES
 import buffs85
 import panel123
+from rule_modes import allowed as rule_mode_allowed
 
 SIDES = ('player', 'enemy')
 IDS = {'skill':'skill_id','switch':'to_pet_id','item':'item_id','pass':None}
@@ -147,7 +148,7 @@ class Runtime:
                     legal=[opts[i] for i in np.flatnonzero(legal[0])])
 
     def bp(self, data):
-        require(data.get('rule_mode','sports')=='sports' and not data.get('partial'), '选人信息不全')
+        require(rule_mode_allowed(data.get('rule_mode','sports')) and not data.get('partial'), '选人信息不全')
         full = [data['my_bag'], data['opponent_pool']]
         # 没学过的精灵不参与计算，其余照常给建议。
         bags = [[p for p in bag if number(p['pet_id']) in self.index] for bag in full]
