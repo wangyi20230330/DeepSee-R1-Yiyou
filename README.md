@@ -7,15 +7,6 @@
 
 ---
 
-
-## 📦 开箱即用下载（GitHub Releases）
-
-普通用户无需自己编译，直接前往 [**Releases → v1.0.0**](https://github.com/twangrbag/DeepSee-R1-Yiyou/releases/tag/v1.0.0) 下载完整发布包：
-
-- **Windows 用户推荐**：`DeepSee-R1-Yiyou-v1.0.0.zip`（16.76 MB，解压后双击 `启动助手.bat` 即可引导初始化并启动小窗）
-- **Linux / WSL 用户**：`DeepSee-R1-Yiyou-v1.0.0.tar.gz`（15.37 MB）
-- **文件完整性核验**：`SHA256SUMS` 与 `RELEASE_SHA256.txt`
-
 ## 一、模型规格与实测指标
 
 | 项目 | 指标 |
