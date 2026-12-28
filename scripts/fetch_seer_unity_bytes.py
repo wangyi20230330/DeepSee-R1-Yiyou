@@ -66,6 +66,10 @@ BATTLE_CONFIGS = [
     "nature",          # 性格表（培养线：25 种，五维 ±10% 修正，无体力项；官方 id 0-24）
     "achievements",    # 成就/称号（2026-11-10 K450 补入管线：rule[].title 全量
                        # 597 条 → title_stats 表；此前 2026-09-29 曾手工单独拉取）
+    # 2026-12-28: 镜像的 json/pvpBan.json 已 404；改拉 bytes/pvp_ban.bytes，
+    # 由 solaris PvpBanParser 解码为 pvpBan.json（setup_data.py 后续不再下载）。
+    "pvp_ban",
+    "pvp_ban_expert",
 ]
 
 
