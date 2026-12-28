@@ -62,6 +62,9 @@ def main():
             con.commit()
         finally:
             con.close()
+    # Public v1.0.0 omitted tools/db_patches; install local release-compatible
+    # J326/J327 seeds after the regenerated base + medicine rows.
+    run([sys.executable, str(HERE / "apply_custom_seed.py")])
 
     pvpban_dst = json_dir / "pvpBan.json"
     if args.local_pvpban:
